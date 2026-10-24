@@ -1,0 +1,133 @@
+
+.not-found-page {
+  width: 100%;
+  min-height: 60vh;
+  box-sizing: border-box;
+  color: #1f2937;
+}
+
+/* ヒーロー */
+
+.not-found-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 50px 20px;
+  box-sizing: border-box;
+  background: #f1f6fa;
+  text-align: center;
+}
+
+.not-found-hero-text h1 {
+  margin: 0 0 16px;
+  color: #1f2937;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.04em;
+}
+
+.not-found-hero-text p {
+  margin: 0;
+  color: #596273;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* コンテンツ */
+
+.not-found-content {
+  box-sizing: border-box;
+  width: min(900px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 50px 0 70px;
+}
+
+.not-found-content > h2 {
+  margin: 0 0 20px;
+  padding-left: 14px;
+  border-left: 4px solid #5b82ad;
+  color: #1f2937;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.not-found-content > p {
+  margin: 0 0 24px;
+  color: #596273;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+/* トップページへのリンク */
+
+.not-found-card {
+  display: block;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(31 41 55 / 5%);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.not-found-card:hover {
+  transform: translateY(-2px);
+  border-color: #b9cfe2;
+  box-shadow: 0 8px 24px rgb(31 41 55 / 10%);
+}
+
+.not-found-card:focus-visible {
+  outline: 3px solid #5b82ad;
+  outline-offset: 4px;
+}
+
+.not-found-card-body {
+  padding: 22px 24px;
+}
+
+.not-found-card-body h3 {
+  margin: 0 0 8px;
+  color: #426b96;
+  font-size: 1.1rem;
+}
+
+.not-found-card-body p {
+  margin: 0;
+  color: #667085;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* スマートフォン */
+
+@media (max-width: 600px) {
+  .not-found-hero {
+    min-height: 220px;
+    padding: 40px 16px;
+  }
+
+  .not-found-hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .not-found-hero-text p {
+    font-size: 0.9rem;
+  }
+
+  .not-found-content {
+    width: calc(100% - 30px);
+    padding: 35px 0 50px;
+  }
+
+  .not-found-content > h2 {
+    font-size: 1.3rem;
+  }
+
+  .not-found-card-body {
+    padding: 20px;
+  }
+}

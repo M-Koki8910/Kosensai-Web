@@ -1,0 +1,124 @@
+
+.closed-page {
+  width: 100%;
+  color: #222;
+}
+
+.closed-page .closed-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 48px 24px;
+  background: #eaf5fc;
+  text-align: center;
+}
+
+.closed-page .closed-hero-text h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.closed-page .closed-hero-text p {
+  margin: 24px 0 0;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.closed-page .closed-content {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.closed-page .closed-content h2 {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #dce8ef;
+  font-size: 1.6rem;
+}
+
+.closed-page .closed-description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.closed-page .closed-link-wrapper {
+  margin-top: 36px;
+}
+
+.closed-page .closed-link-wrapper > p {
+  margin: 0 0 20px;
+  line-height: 1.8;
+}
+
+.closed-page .closed-card {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #dce4e9;
+  border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.closed-page .closed-card:hover {
+  border-color: #8abbd9;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  transform: translateY(-2px);
+}
+
+.closed-page .closed-card:focus-visible {
+  outline: 3px solid #3989bd;
+  outline-offset: 4px;
+}
+
+.closed-page .closed-card-body {
+  padding: 24px;
+}
+
+.closed-page .closed-card-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.closed-page .closed-card-body p {
+  margin: 0;
+  color: #456779;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .closed-page .closed-hero {
+    min-height: 280px;
+    padding: 40px 16px;
+  }
+
+  .closed-page .closed-hero-text h1 {
+    font-size: 1.7rem;
+  }
+
+  .closed-page .closed-hero-text p {
+    font-size: 0.95rem;
+  }
+
+  .closed-page .closed-content {
+    width: calc(100% - 32px);
+    padding: 36px 0 48px;
+  }
+
+  .closed-page .closed-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .closed-page .closed-card-body {
+    padding: 20px;
+  }
+}

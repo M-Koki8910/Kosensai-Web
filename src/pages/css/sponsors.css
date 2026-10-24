@@ -1,0 +1,394 @@
+/* =========================
+   企業紹介ページ
+========================= */
+
+.company-section {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.company-intro {
+  margin: 16px 0 36px;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+.company-subsection {
+  margin: 40px 0;
+}
+
+.company-subsection>h3 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 1.3rem;
+}
+
+/* =========================
+   企業カード一覧
+========================= */
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.company-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.company-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.company-card-button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+}
+
+.company-card-button:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: -3px;
+}
+
+/* ロゴ領域 */
+
+.company-card-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 150px;
+  padding: 20px;
+  background: #fff;
+}
+
+.company-card-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* カード本文 */
+
+.company-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.company-card-body h3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 株式会社表記 */
+
+.company-name-affix {
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
+.company-name-body {
+  display: block;
+}
+
+/* 詳細ボタン */
+
+.company-detail-button {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #1769aa;
+  border-radius: 999px;
+  color: #1769aa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.company-card-button:hover .company-detail-button {
+  background: #1769aa;
+  color: #fff;
+}
+
+/* =========================
+   企業詳細モーダル
+========================= */
+
+.company-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.company-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.company-modal-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 650px);
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  animation: company-modal-fade-in 0.2s ease;
+}
+
+@keyframes company-modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.company-modal-close {
+  position: sticky;
+  top: 10px;
+  float: right;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 10px 10px -50px 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.company-modal-close:hover {
+  background: #e8e8e8;
+}
+
+.company-modal-body {
+  padding: 30px;
+}
+
+/* モーダルヘッダー */
+
+.company-detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 0 28px;
+  text-align: center;
+}
+
+.company-detail-header img {
+  display: block;
+  width: min(100%, 300px);
+  height: 150px;
+  object-fit: contain;
+}
+
+.company-detail-header h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 企業紹介・企業情報 */
+
+.company-detail-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.company-detail-section h3 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+}
+
+.company-detail-section p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 所在地 */
+
+.company-info dl {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  line-height: 1.8;
+}
+
+.company-info dt {
+  font-weight: 700;
+}
+
+.company-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 公式サイトリンク */
+
+.company-detail-link {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.company-detail-link a {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: #1769aa;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.company-detail-link a:hover {
+  background: #12558a;
+}
+
+/* =========================
+   レスポンシブ
+========================= */
+
+@media (max-width: 900px) {
+  .company-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .company-section {
+    padding: 28px 0;
+  }
+
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .company-card-image {
+    height: 120px;
+    padding: 14px;
+  }
+
+  .company-card-body {
+    gap: 12px;
+    padding: 12px 8px;
+  }
+
+  .company-card-body h3 {
+    font-size: 0.85rem;
+  }
+
+  .company-detail-button {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+
+  .company-modal {
+    padding: 12px;
+  }
+
+  .company-modal-content {
+    max-height: 92vh;
+    border-radius: 12px;
+  }
+
+  .company-modal-body {
+    padding: 24px 18px;
+  }
+
+  .company-detail-header img {
+    height: 120px;
+  }
+
+  .company-detail-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .company-info dl {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .company-card,
+  .company-detail-button,
+  .company-detail-link a {
+    transition: none;
+  }
+
+  .company-card:hover {
+    transform: none;
+  }
+
+  .company-modal-content {
+    animation: none;
+  }
+}
+

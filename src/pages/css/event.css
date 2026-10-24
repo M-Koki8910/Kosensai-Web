@@ -1,0 +1,143 @@
+/* =========================
+   イベントページ
+========================= */
+/* =========================
+   イベントカード
+========================= */
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+  padding: 0;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  background: #fff;
+  color: inherit;
+
+  text-align: left;
+  font: inherit;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ホバー・フォーカス */
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.event-card:focus-visible {
+  outline: 3px solid #1769aa;
+  outline-offset: 3px;
+}
+
+/* イベント画像 */
+
+.event-card>img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  object-fit: cover;
+
+  background: #f1f5f9;
+}
+
+/* カード本文 */
+
+.event-card .card-body {
+  padding: 14px 16px 8px;
+}
+
+/* イベント名 */
+
+.event-card .card-body h3 {
+  margin: 0;
+
+  color: #1e293b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* イベント概要 */
+
+.event-card .detail {
+  padding: 0 16px 16px;
+
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* 動きを抑える設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card {
+    transition: none;
+  }
+
+  .event-card:hover {
+    transform: none;
+  }
+}
+
+
+.event-day-section {
+  margin: 32px 0 48px;
+}
+
+.event-day-heading {
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+
+  border-bottom: 3px solid #1769aa;
+
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.event-location-section {
+  margin: 28px 0 36px;
+}
+
+.event-location-heading {
+  margin: 0 0 16px;
+  padding-left: 12px;
+
+  border-left: 4px solid #1769aa;
+
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.event-day-grid {
+  margin-top: 16px;
+}
+
+/* 読み込み・エラー表示 */
+
+.event-error {
+  padding: 24px 0;
+
+  color: #b42318;
+  text-align: center;
+}
+

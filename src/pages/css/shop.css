@@ -1,0 +1,362 @@
+/*模擬店用*/
+/* =========================
+   模擬店一覧
+========================= */
+
+.shop-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 48px 0;
+  color: #1f2937;
+}
+
+.shop-page>h1 {
+  margin-bottom: 36px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.shop-section {
+  margin-bottom: 48px;
+}
+
+.shop-section h2 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #dbeafe;
+  font-size: 1.5rem;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* カード */
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.shop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 10%);
+}
+
+.shop-card:focus-visible,
+.shop-modal-close:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.shop-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.shop-card-content {
+  padding: 16px;
+}
+
+.shop-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.shop-card-content p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* =========================
+   モーダル背景
+========================= */
+
+.shop-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  background: rgb(15 23 42 / 65%);
+}
+
+/* =========================
+   モーダル本体
+========================= */
+
+.modal,
+.shop-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  overflow-y: auto;
+}
+
+/* モーダル本体 */
+
+.modal-content,
+.shop-modal {
+  position: relative;
+
+  width: min(100%, 650px);
+  max-height: 90vh;
+
+  background: #fff;
+  border-radius: 16px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  animation: modal-fade-in 0.2s ease;
+}
+
+/* モーダル表示アニメーション */
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 閉じるボタン */
+
+.close,
+.shop-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.close:hover,
+.shop-modal-close:hover {
+  background: #e8e8e8;
+  transform: scale(1.05);
+}
+
+/* モーダル画像 */
+
+.modal-image,
+.shop-modal-image {
+  display: block;
+
+  width: 100%;
+  height: 300px;
+
+  object-fit: cover;
+  background: #f2f2f2;
+}
+
+/* モーダル本文 */
+
+.modal-body,
+.shop-modal-body {
+  padding: 24px;
+}
+
+/* モーダルタイトル */
+
+.modal-body h2,
+.shop-modal-body h2 {
+  margin: 0 0 20px;
+
+  color: #222;
+  font-size: 1.6rem;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+/* モーダル本文の段落 */
+
+.modal-body p,
+.shop-modal-body p {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* 内容 */
+
+.modal-product {
+  margin: 0 0 16px;
+
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* 説明 */
+
+.modal-description {
+  margin: 0 0 24px;
+
+  color: #555;
+  white-space: pre-wrap;
+}
+
+/* 詳細情報 */
+
+.modal-meta-row,
+.shop-modal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #e5e5e5;
+}
+
+.modal-time,
+.modal-location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  line-height: 1.7;
+}
+
+.modal-label {
+  flex-shrink: 0;
+
+  font-weight: 700;
+  color: #333;
+}
+
+/* 詳細リンク */
+
+.modal-meta-links a,
+.shop-modal-map-link {
+  display: inline-block;
+
+  color: #1769aa;
+  font-weight: 600;
+
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.modal-meta-links a:hover,
+.shop-modal-map-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   モバイル
+========================= */
+
+@media (max-width: 600px) {
+
+  .modal,
+  .shop-modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .modal-content,
+  .shop-modal {
+    width: 100%;
+    max-height: 92vh;
+
+    border-radius: 12px;
+  }
+
+  .modal-image,
+  .shop-modal-image {
+    height: 220px;
+  }
+
+  .modal-body,
+  .shop-modal-body {
+    padding: 20px 16px;
+  }
+
+  .modal-body h2,
+  .shop-modal-body h2 {
+    font-size: 1.3rem;
+  }
+
+  .close,
+  .shop-modal-close {
+    top: 8px;
+    right: 8px;
+
+    width: 36px;
+    height: 36px;
+
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .modal-content,
+  .shop-modal {
+    animation: none;
+  }
+}
+

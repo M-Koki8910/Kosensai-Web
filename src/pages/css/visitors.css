@@ -1,0 +1,329 @@
+/*ご来場の方へ*/
+
+.visitors-page {
+  width: 100%;
+  box-sizing: border-box;
+  color: #1f2937;
+}
+
+.visitors-page>section {
+  box-sizing: border-box;
+  width: min(1100px, calc(100% - 40px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ページタイトル */
+
+.visitors-page-title {
+  padding: 70px 20px 55px;
+  text-align: center;
+}
+
+.visitors-page-eyebrow {
+  margin: 0 0 8px;
+  color: #5b82ad;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.visitors-page-title h1 {
+  margin: 0;
+  color: #1f2937;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.06em;
+}
+
+.visitors-page-title>p:last-child {
+  margin: 18px auto 0;
+  color: #667085;
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.visitors-mobile-only {
+  display: none;
+}
+
+/* セクション共通 */
+
+.visitors-section {
+  padding: 0 20px;
+  margin-bottom: 80px;
+}
+
+.visitors-section>h2 {
+  margin: 0 0 24px;
+  padding-left: 14px;
+  border-left: 4px solid #5b82ad;
+  color: #1f2937;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+/* 会場 */
+
+.visitors-access-container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgb(31 41 55 / 6%);
+}
+
+.visitors-access-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 35px;
+}
+
+.visitors-access-info h3 {
+  margin: 0 0 18px;
+  color: #1f2937;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.visitors-address {
+  margin: 0;
+  color: #596273;
+  line-height: 1.8;
+}
+
+.visitors-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 24px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #f1f6fa;
+  color: #426b96;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.visitors-map-link:hover {
+  background: #e7f0f7;
+}
+
+.visitors-map iframe {
+  display: block;
+  border: 0;
+}
+
+/* 交通アクセス */
+
+.visitors-transport-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.visitors-info-card {
+  min-width: 0;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgb(31 41 55 / 5%);
+}
+
+.visitors-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: #edf4f9;
+  color: #4d78a8;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.visitors-info-card h3 {
+  margin: 0 0 14px;
+  color: #1f2937;
+  font-size: 1.05rem;
+}
+
+.visitors-info-card p {
+  margin: 0 0 14px;
+  color: #596273;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.visitors-route-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f7f9fb;
+}
+
+.visitors-route-info strong {
+  color: #344054;
+  font-size: 0.9rem;
+}
+
+.visitors-route-info span {
+  color: #667085;
+  font-size: 0.82rem;
+}
+
+.visitors-info-card .visitors-small-note {
+  margin-bottom: 0;
+  color: #7a8493;
+  font-size: 0.78rem;
+}
+
+/* 駐車場の重要事項 */
+
+.visitors-important-notice {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  padding: 20px 22px;
+  border: 1px solid #f1d5d5;
+  border-left: 4px solid #d85c5c;
+  border-radius: 12px;
+  background: #fff7f7;
+}
+
+.visitors-important-notice strong {
+  color: #b33d3d;
+  font-size: 0.9rem;
+}
+
+.visitors-important-notice p {
+  margin: 8px 0 0;
+  color: #6b4b4b;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+/* ご来場にあたって */
+
+.visitors-notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.visitors-notice-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.visitors-notice-number {
+  color: #7a9abb;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.visitors-notice-item h3 {
+  margin: 0 0 7px;
+  color: #273444;
+  font-size: 0.98rem;
+}
+
+.visitors-notice-item p {
+  margin: 0;
+  color: #626d7c;
+  font-size: 0.87rem;
+  line-height: 1.85;
+}
+
+/* スマートフォン */
+
+@media (max-width: 700px) {
+  .visitors-page>section {
+    width: calc(100% - 24px);
+  }
+
+  .visitors-page-title {
+    padding: 48px 10px 42px;
+  }
+
+  .visitors-page-title h1 {
+    font-size: 1.9rem;
+  }
+
+  .visitors-mobile-only {
+    display: inline;
+  }
+
+  .visitors-section {
+    padding: 0 6px;
+    margin-bottom: 55px;
+  }
+
+  .visitors-section>h2 {
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+  }
+
+  /* 会場 */
+
+  .visitors-access-container {
+    grid-template-columns: 1fr;
+  }
+
+  .visitors-access-info {
+    padding: 24px;
+  }
+
+  .visitors-map iframe {
+    height: 240px;
+  }
+
+  /* 交通アクセス */
+
+  .visitors-transport-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .visitors-info-card {
+    padding: 22px;
+  }
+
+  .visitors-important-notice {
+    grid-column: auto;
+  }
+
+  /* 注意事項 */
+
+  .visitors-notice-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 18px;
+  }
+
+  .visitors-notice-item h3 {
+    font-size: 0.94rem;
+  }
+
+  .visitors-notice-item p {
+    font-size: 0.84rem;
+  }
+}
+

@@ -1,0 +1,156 @@
+[
+    {
+        "id": "event-0",
+        "name": "ゲストライブ",
+        "image": "../images/guestlive.jpeg",
+        "product": "ゲストによる豪華ライブイベントです！",
+        "description": "今年のゲストをお迎えして、最高の時間をお楽しみください。",
+        "time": "11:00〜12:00",
+        "day": 1,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-1",
+        "name": "吹奏楽部コンサート",
+        "image": "../images/suibu.jpeg",
+        "product": "吹奏楽部によるスペシャルコンサート！",
+        "description": "吹奏楽部による演奏をお楽しみください！",
+        "time": "13:00〜14:00",
+        "day": 1,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-2",
+        "name": "学生ライブ",
+        "image": "../images/gakusei.jpeg",
+        "product": "バンド演奏を開催！",
+        "description": "学生による迫力のライブパフォーマンスをお楽しみください！",
+        "time": "15:00〜19:00",
+        "day": 1,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-3",
+        "name": "大食い大会",
+        "image": "../images/oogui.jpeg",
+        "product": "模擬店の食べ物をいち早く食べきれるのはいったい誰だ！？",
+        "description": "模擬店の食べ物を使った大食い大会です。誰が一番早く食べきるのか、ぜひご覧ください！",
+        "time": "12:00〜13:00",
+        "day": 1,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-4",
+        "name": "フィジーク",
+        "image": "../images/physique.jpeg",
+        "product": "若きボディビルダーの美ボディーをぜひご覧ください！",
+        "description": "鍛え上げられた身体を披露するパフォーマンスです。",
+        "time": "14:00〜15:00",
+        "day": 2,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-5",
+        "name": "クイズ大会",
+        "image": "../images/quiz.jpeg",
+        "product": "松江高専に関するクイズを多数出題！",
+        "description": "松江高専に関するさまざまなクイズに挑戦しよう！",
+        "time": "14:00〜15:00",
+        "day": 1,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-6",
+        "name": "カラオケ大会",
+        "image": "../images/karaoke.jpeg",
+        "product": "今年もカラオケ大会を開催します！",
+        "description": "学生たちが自慢の歌声を披露します！",
+        "time": "10:00〜11:00",
+        "day": 2,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-7",
+        "name": "ダンス有志ステージ",
+        "image": "../images/dance.jpeg",
+        "product": "キレのあるパフォーマンスをぜひご覧ください！",
+        "description": "ダンスサークルによる迫力のパフォーマンスをお楽しみください！",
+        "time": "11:00〜13:00",
+        "day": 2,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-8",
+        "name": "書道パフォーマンス",
+        "image": "../images/syodou.jpeg",
+        "product": "書道部によるパフォーマンスをぜひご覧ください！",
+        "description": "書道部による迫力ある書道パフォーマンスをお楽しみください！",
+        "time": "9:00〜10:00",
+        "day": 2,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-9",
+        "name": "アベトーーク！",
+        "image": "../images/radio.jpeg",
+        "product": "学生会の会長がラジオ形式でトークを繰り広げます！",
+        "description": "模擬店フード片手にゆるく楽しくお過ごしください！",
+        "time": "11:00〜12:00",
+        "day": 2,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-10",
+        "name": "腕相撲大会",
+        "image": "../images/udezumou.jpeg",
+        "product": "パワー系高専生による腕相撲大会です！",
+        "description": "高専生たちによる熱い腕相撲対決をお楽しみください！",
+        "time": "13:00〜14:00",
+        "day": 2,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-11",
+        "name": "抽選会",
+        "image": "../images/lottery.jpeg",
+        "product": "豪華景品が盛りだくさん！（※学生のみ参加可能です）",
+        "description": "豪華景品が当たる抽選会を開催します！",
+        "time": "16:00〜19:00",
+        "day": 2,
+        "map": "",
+        "location": "体育館"
+    },
+    {
+        "id": "event-12",
+        "image": "../images/shop.jpeg",
+        "name": "模擬店紹介",
+        "product": "今年の模擬店の見どころを紹介します！",
+        "description": "様々な模擬店の魅力を知って、当日のお店選びに役立ててください。",
+        "time": "10:00〜11:00",
+        "day": 1,
+        "map": "",
+        "location": "学びの庭"
+    },
+    {
+        "id": "event-13",
+        "image": "../images/biblio.png",
+        "name": "ビブリオバトル",
+        "product": "好きな本の魅力をぶつけ合う、知的書評合戦です！",
+        "description": "みんなで語る魅力を通して、本の世界にダイブしよう！！",
+        "time": "10:00〜12:00",
+        "day": 2,
+        "map": "",
+        "location": "図書館"
+    }
+]

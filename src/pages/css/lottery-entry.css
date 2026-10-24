@@ -1,0 +1,324 @@
+
+.lottery-page {
+  --lottery-bg: #f5f9ff;
+  --lottery-panel: #fff;
+  --lottery-border: #dbeafe;
+  --lottery-primary: #2563eb;
+  --lottery-primary-dark: #1d4ed8;
+  --lottery-text: #1e293b;
+  --lottery-sub: #64748b;
+
+  width: min(700px, 90%);
+  margin: 0 auto;
+  padding: 40px 0 48px;
+  color: var(--lottery-text);
+  font-family: "Yu Gothic", sans-serif;
+  box-sizing: border-box;
+}
+
+.lottery-page *,
+.lottery-page *::before,
+.lottery-page *::after {
+  box-sizing: border-box;
+}
+
+.lottery-main-card {
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lottery-main-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.lottery-card {
+  padding: 32px;
+  background: var(--lottery-panel);
+  border: 1px solid var(--lottery-border);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 5%);
+}
+
+.lottery-card h1 {
+  margin: 12px 0;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+}
+
+.lottery-card h2 {
+  margin: 12px 0;
+  font-size: 1.4rem;
+}
+
+.lottery-eyebrow {
+  color: var(--lottery-primary);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.lottery-description {
+  margin: 0 0 30px;
+  color: var(--lottery-sub);
+  line-height: 1.7;
+}
+
+.lottery-reader-shell {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e5eefc;
+}
+
+.lottery-reader {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+/* html5-qrcode が生成する video / canvas */
+.lottery-reader video {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover;
+}
+
+.lottery-reader canvas {
+  max-width: 100%;
+}
+
+.lottery-reader img {
+  max-width: 100%;
+}
+
+.lottery-reader__placeholder {
+  padding: 24px;
+  color: var(--lottery-sub);
+}
+
+.lottery-scan-frame {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(75%, 240px);
+  aspect-ratio: 1;
+  border: 4px solid var(--lottery-primary);
+  border-radius: 20px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* html5-qrcode の標準 UI を非表示にする */
+.lottery-reader #qr-shaded-region {
+  border-width: 0 !important;
+}
+
+.lottery-reader img[alt="Info icon"] {
+  display: none;
+}
+
+.lottery-scanner-state {
+  min-height: 2.8em;
+  margin: 20px 0;
+  color: var(--lottery-sub);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lottery-scanner-state.success {
+  color: #0f766e;
+}
+
+.lottery-scanner-state.error {
+  color: #b91c1c;
+}
+
+.lottery-primary-btn {
+  border: none;
+  background: var(--lottery-primary);
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.lottery-primary-btn:hover:not(:disabled) {
+  background: var(--lottery-primary-dark);
+}
+
+.lottery-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lottery-result-card {
+  margin-top: 0;
+}
+
+.lottery-complete {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.lottery-number {
+  display: flex;
+  min-height: 1.2em;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  color: var(--lottery-primary);
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.lottery-number.is-burst {
+  animation: lottery-number-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lottery-number.is-processing {
+  color: transparent;
+}
+
+.lottery-loading-spinner {
+  display: inline-block;
+  width: 68px;
+  height: 68px;
+  border: 6px solid rgb(37 99 235 / 18%);
+  border-top-color: var(--lottery-primary);
+  border-right-color: #60a5fa;
+  border-radius: 50%;
+  animation: lottery-loading-spin 0.9s linear infinite;
+  box-shadow: 0 8px 20px rgb(37 99 235 / 18%);
+}
+
+.lottery-result-text {
+  color: var(--lottery-sub);
+  line-height: 1.7;
+}
+
+.lottery-prize-section {
+  width: 100%;
+  margin: 56px auto 0;
+  padding: 0 0 16px;
+}
+
+.lottery-prize-section>h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.lottery-prize-description {
+  margin: 10px 0 28px;
+  color: #6b7280;
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.lottery-prize-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  margin: 0;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgb(31 41 55 / 7%);
+  list-style: none;
+}
+
+.lottery-prize-list li {
+  position: relative;
+  padding-left: 14px;
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lottery-prize-list li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: #6d93bb;
+  border-radius: 50%;
+  content: "";
+}
+
+@keyframes lottery-number-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lottery-loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 699px) {
+  .lottery-page {
+    padding-top: 24px;
+  }
+
+  .lottery-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .lottery-prize-section {
+    margin-top: 48px;
+  }
+
+  .lottery-prize-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lottery-main-card,
+  .lottery-primary-btn {
+    transition: none;
+  }
+
+  .lottery-number.is-burst,
+  .lottery-loading-spinner {
+    animation-duration: 2s;
+  }
+}
+

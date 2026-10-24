@@ -1,0 +1,214 @@
+/*about用*/
+.about {
+  width: 100%;
+  color: #1f2937;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef4f8 100%);
+  line-height: 1.8;
+}
+
+.about *,
+.about *::before,
+.about *::after {
+  box-sizing: border-box;
+}
+
+.about h1,
+.about h2,
+.about h3,
+.about p,
+.about ul {
+  margin-top: 0;
+}
+
+.about p,
+.about ul {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.about-hero {
+  position: relative;
+  display: grid;
+  min-height: 430px;
+  place-items: center;
+  padding: 72px 20px 64px;
+  background-image: linear-gradient(rgba(7, 25, 42, 0.5), rgba(7, 25, 42, 0.58)), url('../images/kosensai-ilust.png');
+  background-position: center 48%;
+  background-size: cover;
+  color: #fff;
+}
+
+.about-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-eyebrow {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.about-hero h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.about-lead {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px 20px;
+}
+
+.about-page+.about-page {
+  padding-top: 0;
+}
+
+.about-heading {
+  margin-bottom: 24px;
+}
+
+.about-heading h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.about-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 28px 26px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.about-card p {
+  margin-bottom: 1.15rem;
+  color: #475569;
+  font-size: 1.02rem;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  text-wrap: pretty;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-card.about-highlight {
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.about-card strong {
+  display: block;
+  margin-bottom: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 4px solid #f28c28;
+  border-radius: 0 6px 6px 0;
+  background: rgba(255, 247, 237, 0.92);
+  color: #1e3a8a;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.about-card .shop-info-wrapper {
+  display: grid;
+  gap: 18px;
+}
+
+.about-card .shop-info-wrapper p {
+  margin-bottom: 0;
+}
+
+.shop-info-wrapper p:first-child {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  color: #334155;
+  font-weight: 600;
+}
+
+.shop-info-wrapper p:not(:first-child) {
+  color: #526275;
+}
+
+.shop-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.shop-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e2e8f0;
+}
+
+.shop-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.shop-gallery figure:hover img {
+  transform: scale(1.04);
+}
+
+.shop-gallery figcaption {
+  padding: 9px 10px 10px;
+  color: #334155;
+  background: #fff;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .about-hero {
+    min-height: 360px;
+    padding: 56px 16px 48px;
+    background-position: center center;
+  }
+
+  .about-page {
+    padding: 58px 16px;
+  }
+
+  .about-card {
+    padding: 20px 18px;
+  }
+
+  .about-card p {
+    font-size: 0.98rem;
+    line-height: 1.9;
+  }
+
+  .about-card strong {
+    font-size: 1rem;
+  }
+
+  .shop-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+

@@ -1,0 +1,310 @@
+/*掲示板*/
+
+.bulletin-page {
+  width: 100%;
+  padding: 24px 16px 48px;
+  box-sizing: border-box;
+}
+
+.bulletin-title {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 1.8rem;
+}
+
+.post-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 20px;
+  box-sizing: border-box;
+}
+
+.postcard {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.postcard h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.postcard form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.postcard textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font: inherit;
+  resize: vertical;
+}
+
+.postcard textarea:focus {
+  outline: 2px solid #80bdff;
+  outline-offset: 1px;
+  border-color: #007bff;
+}
+
+.char-count {
+  text-align: right;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.btn {
+  align-self: flex-start;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.btn:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.btn:disabled,
+.refresh-btn:disabled,
+.reaction-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.post-note {
+  margin: 12px 0 0;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 0;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.message.info {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.post-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.post-list-heading h2 {
+  margin: 0;
+}
+
+.refresh-btn {
+  padding: 7px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.post-item {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.post-item:last-child {
+  margin-bottom: 0;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.post-status {
+  font-weight: 600;
+}
+
+.post-status.published {
+  color: #198754;
+}
+
+.post-status.pending {
+  color: #b7791f;
+}
+
+.post-status.review {
+  color: #0c7489;
+}
+
+.post-status.rejected,
+.post-status.hidden {
+  color: #dc3545;
+}
+
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-content {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.post-reactions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reaction-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d0d7de;
+  background: #f8f9fb;
+  color: #334155;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.reaction-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #94a3b8;
+  background: #fff;
+}
+
+.reaction-btn.active {
+  background: #e8f2ff;
+  border-color: #4f86ff;
+  color: #174ea6;
+}
+
+.reaction-btn.heart.active {
+  background: #ffe8ef;
+  border-color: #ff6b91;
+  color: #b4235d;
+}
+
+.loading {
+  text-align: center;
+  padding: 28px 20px;
+  color: #666;
+}
+
+.spinner {
+  border: 3px solid #eee;
+  border-top: 3px solid #007bff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  animation: bulletin-spin 1s linear infinite;
+}
+
+@keyframes bulletin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-posts {
+  margin: 0;
+  padding: 24px 12px;
+  text-align: center;
+  color: #666;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .bulletin-page {
+    padding: 20px 12px 32px;
+  }
+
+  .bulletin-title {
+    font-size: 1.5rem;
+  }
+
+  .postcard {
+    padding: 14px;
+  }
+
+  .post-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .reaction-btn {
+    padding: 8px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+
+  .reaction-btn {
+    transition: none;
+  }
+}
+
+/*抽選受付ページ*/
