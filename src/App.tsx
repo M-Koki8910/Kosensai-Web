@@ -16,6 +16,7 @@ import CONTACT from "./pages/compliance/contact";
 import COPYRIGHT from "./pages/compliance/copyright";
 import DISCLAIMER from "./pages/compliance/disclaimer";
 import PRIVACY from "./pages/compliance/privacy";
+import ADMIN from "./pages/admin";
 
 
 
@@ -39,7 +40,7 @@ function App() {
         <Route path="/compliance/copyright" element={<COPYRIGHT />} />
         <Route path="/compliance/disclaimer" element={<DISCLAIMER />} />
         <Route path="/compliance/privacy" element={<PRIVACY />} />
-
+        <Route path="/admin" element={<ADMIN />} />
       </Routes>
     </BrowserRouter>
   );
