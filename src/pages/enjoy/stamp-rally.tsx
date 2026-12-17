@@ -4,7 +4,6 @@ import { Html5Qrcode } from "html5-qrcode";
 
 import Header from "../../components/header";
 import Footer from "../../components/footer";
-import locationsData from "../data/locations.json";
 
 /* =========================================================
  * 1. 型定義
@@ -284,17 +283,6 @@ function parseStampLocations(value: unknown): StampLocation[] {
     }
 
     return locations;
-}
-
-/**
- * JSONを読み込む。失敗時は空配列を返す。
- */
-function loadLocations(): StampLocation[] {
-    try {
-        return parseStampLocations(locationsData);
-    } catch {
-        return [];
-    }
 }
 
 /**
@@ -667,11 +655,13 @@ function StampStartSection({
     survey,
     onSurveyChange,
     pageError,
+    canStart,
     onStart,
 }: {
     survey: SurveyAnswers;
     onSurveyChange: (key: keyof SurveyAnswers, value: string) => void;
     pageError: string;
+    canStart: boolean;
     onStart: () => void;
 }) {
     return (
@@ -686,6 +676,7 @@ function StampStartSection({
                 <button
                     className="sr-button sr-button-primary sr-start-button"
                     type="button"
+                    disabled={!canStart}
                     onClick={onStart}
                 >
                     スタンプラリーを始める
@@ -775,13 +766,10 @@ function useStampRally() {
         area: "",
     });
 
-    // JSONを同期的に読み込む（通信なし）
-    const [locations] = useState<StampLocation[]>(loadLocations);
-
-    // 取得済みIDをlocalStorageから読み込んで表示を作る
-    const [stamps, setStamps] = useState<StampView[]>(() =>
-        createStampViews(locations, loadAcquiredIdsFromLocal()),
-    );
+    const [locations, setLocations] = useState<StampLocation[]>([]);
+    const [locationsLoading, setLocationsLoading] = useState(true);
+    const [locationsError, setLocationsError] = useState("");
+    const [stamps, setStamps] = useState<StampView[]>([]);
 
     const [pageError, setPageError] = useState("");
 
@@ -793,6 +781,50 @@ function useStampRally() {
 
     const scannerRef = useRef<Html5Qrcode | null>(null);
     const processingRef = useRef(false);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function loadLocations() {
+            try {
+                const response = await fetch("/data/locations.json");
+                if (!response.ok) {
+                    throw new Error(
+                        `スポット情報を取得できませんでした（HTTP ${response.status}）`,
+                    );
+                }
+
+                const parsedLocations = parseStampLocations(
+                    await response.json(),
+                );
+
+                if (!cancelled) {
+                    setLocations(parsedLocations);
+                    setStamps(
+                        createStampViews(
+                            parsedLocations,
+                            loadAcquiredIdsFromLocal(),
+                        ),
+                    );
+                }
+            } catch (error) {
+                console.error(error);
+                if (!cancelled) {
+                    setLocationsError("スポット情報を読み込めなかった。");
+                }
+            } finally {
+                if (!cancelled) {
+                    setLocationsLoading(false);
+                }
+            }
+        }
+
+        void loadLocations();
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     const acquiredCount = useMemo(
         () => stamps.filter((stamp) => stamp.acquired).length,
@@ -1073,6 +1105,8 @@ function useStampRally() {
         stamps,
         acquiredCount,
         pageError,
+        locationsLoading,
+        locationsError,
         scannerStatus,
         scannerMessage,
         updateSurvey,
@@ -1102,6 +1136,8 @@ function StampRallyPage() {
         stamps,
         acquiredCount,
         pageError,
+        locationsLoading,
+        locationsError,
         scannerStatus,
         scannerMessage,
         updateSurvey,
@@ -1119,11 +1155,18 @@ function StampRallyPage() {
                 <StampHero />
 
                 <div className="sr-content">
+                    {locationsLoading && (
+                        <p role="status">スポット情報を読み込み中…</p>
+                    )}
+                    {locationsError && (
+                        <ErrorMessage message={locationsError} />
+                    )}
                     {!started ? (
                         <StampStartSection
                             survey={survey}
                             onSurveyChange={updateSurvey}
                             pageError={pageError}
+                            canStart={!locationsLoading && !locationsError}
                             onStart={() => void beginRally()}
                         />
                     ) : (

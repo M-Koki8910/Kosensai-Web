@@ -185,11 +185,11 @@ type EventModalProps = {
 };
 
 function EventModal({ event, onClose }: EventModalProps) {
-  const mapUrl = `/venue/map.html?map=${encodeURIComponent(
+  const mapUrl = `/venue/map?map=${encodeURIComponent(
     event.map || ""
   )}`;
 
-  const scheduleUrl = `/venue/schedule.html?event=${encodeURIComponent(
+  const scheduleUrl = `/venue/schedule?event=${encodeURIComponent(
     event.id
   )}`;
 

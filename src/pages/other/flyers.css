@@ -1,0 +1,253 @@
+.flyers-page {
+    text-align: center;
+}
+
+.flyers-lead {
+    margin: 0 auto 30px;
+    color: #555;
+    line-height: 1.8;
+}
+
+
+/* ページ番号 */
+
+.flyer-page-counter {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+
+/* 閲覧エリア */
+
+.flyer-viewer-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+
+/* SVG表示領域 */
+
+.flyer-image-wrapper {
+    width: min(800px, calc(100vw - 100px));
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+
+/* 本体画像 */
+
+.flyer-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    transform-origin: center top;
+
+    transition:
+        transform 0.2s ease;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* 前後ボタン */
+
+.flyer-nav {
+    flex: 0 0 auto;
+
+    width: 44px;
+    height: 44px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #333;
+
+    font-size: 2rem;
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.flyer-nav:hover {
+    background: #f0f0f0;
+}
+
+.flyer-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+
+/* 操作ボタン */
+
+.flyer-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 18px;
+}
+
+
+.flyer-control-button {
+    min-width: 42px;
+    height: 38px;
+
+    padding: 0 12px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    background: #fff;
+
+    cursor: pointer;
+
+    font-size: 0.9rem;
+}
+
+
+.flyer-control-button:hover {
+    background: #f5f5f5;
+}
+
+
+.flyer-zoom-value {
+    min-width: 50px;
+
+    font-size: 0.9rem;
+    color: #555;
+}
+
+
+/* サムネイル */
+
+.flyer-thumbnails {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 24px;
+    padding: 5px;
+
+    overflow-x: auto;
+
+    justify-content: center;
+}
+
+
+.flyer-thumbnail {
+    flex: 0 0 72px;
+
+    padding: 3px;
+
+    border: 2px solid transparent;
+    border-radius: 6px;
+
+    background: #fff;
+
+    cursor: pointer;
+
+    opacity: 0.65;
+
+    transition:
+        opacity 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.flyer-thumbnail:hover {
+    opacity: 1;
+}
+
+
+.flyer-thumbnail.active {
+    border-color: #1d6fdc;
+    opacity: 1;
+}
+
+
+.flyer-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 3px;
+}
+
+
+/* =========================
+   スマートフォン
+========================= */
+
+@media (max-width: 600px) {
+
+    .flyers-lead {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+
+    .flyer-viewer-stage {
+        gap: 4px;
+    }
+
+
+    .flyer-image-wrapper {
+        width: calc(100vw - 90px);
+        max-height: 70vh;
+    }
+
+
+    .flyer-nav {
+        width: 36px;
+        height: 36px;
+
+        font-size: 1.7rem;
+    }
+
+
+    .flyer-controls {
+        margin-top: 12px;
+    }
+
+
+    .flyer-control-button {
+        height: 36px;
+        min-width: 38px;
+        padding: 0 9px;
+    }
+
+
+    .flyer-thumbnails {
+        justify-content: flex-start;
+        margin-top: 18px;
+    }
+
+
+    .flyer-thumbnail {
+        flex-basis: 60px;
+    }
+
+}

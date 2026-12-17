@@ -14,9 +14,6 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-inner">
-        <a href="/" className="footer-brand">
-          <img src="/images/logo.png" alt="松江高専 高専祭" />
-        </a>
 
         <div className="footer-links">
           {footerLinks.map((link) => (

@@ -168,7 +168,7 @@ function ShopContent() {
 
   // JSONを取得
   useEffect(() => {
-    fetch("../data/shop.json")
+    fetch("/data/shop.json")
       .then((response) => {
         if (!response.ok) {
           throw new Error(

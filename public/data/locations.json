@@ -8,7 +8,7 @@
         "description": "ITって、難しくなるほどかっこいい気がしませんか？私たちはその逆だと思っています。誰もが使えること、わかりやすいことこそがITの真髄です。「やさしいIT」で、地域の人と社会をつなぐお手伝いをする会社です。",
         "address": "島根県松江市北陵町46-4",
         "website": "https://www.i-communication.co.jp/",
-        "image": "../images/companies/1.png"
+        "image": "/images/companies/1.png"
     },
     {
         "exhibition": true,
@@ -19,7 +19,7 @@
         "description": "奥村組土木興業は、社会基盤整備の会社です。 100 年にわたる経験とノウハウを活かし、人々の暮らしを豊かにする「まちづくり」に貢献しています。 意欲ある若者を歓迎し、若い力の挑戦と成長を応援しています。",
         "address": "広島市中区鉄砲町7番18号",
         "website": "https://www.okumuradbk.co.jp/",
-        "image": "../images/companies/2.jpg"
+        "image": "/images/companies/2.jpg"
     },
     {
         "exhibition": true,
@@ -30,7 +30,7 @@
         "description": "島根電工グループは地域のインフラを支え、あたりまえの毎日をつくる総合設備企業です。社員とその家族を大切にする経営を実践し、手厚い研修やメンター制度で若手が安心して技術を学べる環境を整えています。",
         "address": "島根県松江市東本町5丁目63番地",
         "website": "https://www.sdgr.co.jp/index.html",
-        "image": "../images/companies/3.jpg"
+        "image": "/images/companies/3.jpg"
     },
     {
         "exhibition": true,
@@ -41,7 +41,7 @@
         "description": "none",
         "address": "島根県松江市東出雲町意宇南4-1-1",
         "website": "https://www.nishio-rent.co.jp/",
-        "image": "../images/companies/4.png"
+        "image": "/images/companies/4.png"
     },
     {
         "exhibition": true,
@@ -52,7 +52,7 @@
         "description": "none",
         "address": "島根県出雲市斐川町荘原3168番地",
         "website": "https://prosol.nissin-mfg.co.jp/",
-        "image": "../images/companies/5.png"
+        "image": "/images/companies/5.png"
     },
     {
         "exhibition": true,
@@ -63,7 +63,7 @@
         "description": "松江市北稜町で、3m級の大物・高精度な金属加工を行っています。製造系部門の社員の約半数が松江高専OBです。企業展示ブースでは切削によるものづくり体験を開催します。ぜひお越しください！",
         "address": "島根県松江市北陵町30番地",
         "website": "https://www.matsue-yamakin.co.jp/",
-        "image": "../images/companies/6.png"
+        "image": "/images/companies/6.png"
     },
     {
         "exhibition": true,
@@ -74,7 +74,7 @@
         "description": "当社は刃物の研究機関ではなく、自動車部品から貨幣用パンチなど皆さんの生活に関わる部品を造っている製造業です。第２体育館の当社ブースでは、ものづくりの楽しさを体験できる企画を用意してお待ちしています！",
         "address": "島根県安来市恵乃島町113-1",
         "website": "https://www.moriyacl.co.jp/",
-        "image": "../images/companies/7.png"
+        "image": "/images/companies/7.png"
     },
     {
         "id": "club-1",

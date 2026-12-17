@@ -201,7 +201,7 @@ function PostForm({
             </form>
 
             <p className="post-note">
-                投稿内容は審査後に公開される場合がある。
+                投稿内容は審査後に公開される場合がございます。
             </p>
         </section>
     );
@@ -317,7 +317,7 @@ function PostList({
     }
 
     if (posts.length === 0) {
-        return <p className="empty-posts">まだ投稿はない。</p>;
+        return <p className="empty-posts">投稿はありません。</p>;
     }
 
     return (
@@ -356,7 +356,7 @@ export default function Bulletin() {
                 text:
                     error instanceof Error
                         ? error.message
-                        : '投稿一覧の取得に失敗した。',
+                        : '投稿一覧の取得に失敗しました。',
             });
         } finally {
             setLoading(false);
@@ -409,7 +409,7 @@ export default function Bulletin() {
 
             setMessage({
                 type: 'success',
-                text: '投稿を受け付けた。',
+                text: '投稿を受け付けました。',
             });
 
             await loadPosts();
@@ -420,7 +420,7 @@ export default function Bulletin() {
                 text:
                     error instanceof Error
                         ? error.message
-                        : '投稿に失敗した。',
+                        : '投稿に失敗しました。',
             });
 
             return false;
@@ -451,7 +451,7 @@ export default function Bulletin() {
                 text:
                     error instanceof Error
                         ? error.message
-                        : 'リアクションに失敗した。',
+                        : 'リアクションに失敗しました。',
             });
         } finally {
             setReactingPostId(null);

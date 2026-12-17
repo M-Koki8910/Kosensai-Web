@@ -76,7 +76,7 @@ export default function Announcements() {
                 });
 
                 if (!response.ok) {
-                    throw new Error('お知らせの取得に失敗した。');
+                    throw new Error('お知らせの取得に失敗しました。');
                 }
 
                 const data: AnnouncementResponse = await response.json();
@@ -94,7 +94,7 @@ export default function Announcements() {
                 setError(
                     err instanceof Error
                         ? err.message
-                        : 'お知らせの取得中にエラーが発生した。',
+                        : 'お知らせの取得中にエラーが発生しました。',
                 );
             } finally {
                 if (!controller.signal.aborted) {
@@ -108,7 +108,7 @@ export default function Announcements() {
         return () => controller.abort();
     }, []);
 
-    async function handlePostButtonClick() {
+    /* async function handlePostButtonClick() {
         try {
             const response = await fetch(
                 '/api/auth/check-announcement-access',
@@ -134,19 +134,19 @@ export default function Announcements() {
 
             if (response.status === 403) {
                 window.alert(
-                    'お知らせ投稿権限がない。管理者に問い合わせてほしい。',
+                    'お知らせ投稿権限がないようです。管理者に問い合わせてください。',
                 );
                 return;
             }
 
             window.alert(
-                data.error ?? '投稿権限の確認に失敗した。',
+                data.error ?? '投稿権限の確認に失敗しました。',
             );
         } catch (err) {
-            console.error('お知らせ投稿権限の確認に失敗:', err);
-            window.alert('アクセス確認中にエラーが発生した。');
+            console.error('お知らせ投稿権限の確認に失敗しました。', err);
+            window.alert('アクセス確認中にエラーが発生しました。');
         }
-    }
+    } */
 
     return (
         <>
@@ -159,13 +159,13 @@ export default function Announcements() {
                         <div className="section-header">
                             <h2>現在のお知らせ</h2>
 
-                            <button
+                            {/* <button
                                 type="button"
                                 className="announcement-btn"
                                 onClick={handlePostButtonClick}
                             >
                                 お知らせを投稿
-                            </button>
+                            </button> */}
                         </div>
 
                         {loading ? (
@@ -185,7 +185,7 @@ export default function Announcements() {
                             </div>
                         ) : announcements.length === 0 ? (
                             <p className="announcements-state">
-                                現在、お知らせはない。
+                                現在お知らせはありません。
                             </p>
                         ) : (
                             <div className="announcements-list">

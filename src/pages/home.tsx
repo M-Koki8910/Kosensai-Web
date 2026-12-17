@@ -1,18 +1,11 @@
 import "./css/home.css";
+import { useEffect, useState } from "react";
 import Header from "../components/header";
 import Footer from "../components/footer";
 
-import companiesData from "./data/companies.json";
-
-type Sponsor ={
+type Sponsor = {
   image: string;
 }
-
-const sponsorImages: Sponsor[] = companiesData
-  .filter((company) => company.image)
-  .map((company) => ({
-    image: company.image,
-  }));
 
 type InformationCardData = {
   title: string;
@@ -63,12 +56,6 @@ function Hero() {
             <span>つながる</span>
             <span>高専祭</span>
           </h1>
-
-          <img
-            src="./images/logo.png"
-            alt="つくる つながる 高専祭"
-            className="hero-logo"
-          />
 
           <p className="hero-scroll">SCROLL ↓</p>
         </div>
@@ -235,7 +222,13 @@ function SponsorTrack({
   );
 }
 
-function SponsorSection() {
+function SponsorSection({
+  images,
+  error,
+}: {
+  images: Sponsor[];
+  error: string | null;
+}) {
   return (
     <section className="sponsor-section">
       <div className="section-heading">
@@ -245,9 +238,11 @@ function SponsorSection() {
       </div>
 
       <div className="sponsor-tracks">
-        <SponsorTrack images={sponsorImages} />
-        <SponsorTrack images={sponsorImages} reverse />
+        <SponsorTrack images={images} />
+        <SponsorTrack images={images} reverse />
       </div>
+
+      {error && <p role="alert">{error}</p>}
 
       <a href="./about/sponsors" className="text-link sponsor-link">
         協賛企業一覧を見る →
@@ -348,6 +343,56 @@ function AccessSection() {
 }
 
 function Home() {
+  const [sponsorImages, setSponsorImages] = useState<Sponsor[]>([]);
+  const [sponsorError, setSponsorError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadSponsors() {
+      try {
+        const response = await fetch("/data/companies.json");
+        if (!response.ok) {
+          throw new Error(`企業データを取得できませんでした（HTTP ${response.status}）`);
+        }
+
+        const data: unknown = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error("企業データの形式が正しくありません");
+        }
+
+        const images = data.flatMap((item): Sponsor[] => {
+          if (
+            typeof item === "object" &&
+            item !== null &&
+            "image" in item &&
+            typeof item.image === "string" &&
+            item.image
+          ) {
+            return [{ image: item.image }];
+          }
+
+          return [];
+        });
+
+        if (!cancelled) {
+          setSponsorImages(images);
+        }
+      } catch (error) {
+        console.error(error);
+        if (!cancelled) {
+          setSponsorError("協賛企業の情報を読み込めませんでした。");
+        }
+      }
+    }
+
+    void loadSponsors();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <>
       <Header />
@@ -357,7 +402,7 @@ function Home() {
         <GuestSection />
         <StampRallySection />
         <InformationSection />
-        <SponsorSection />
+        <SponsorSection images={sponsorImages} error={sponsorError} />
         
         <AnnouncementSection />
         <AccessSection />

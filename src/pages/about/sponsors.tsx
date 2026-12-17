@@ -289,7 +289,7 @@ function SponsorsContent() {
   /* JSONを取得 */
 
   useEffect(() => {
-    fetch("../data/companies.json")
+    fetch("/data/companies.json")
       .then((response) => {
         if (!response.ok) {
           throw new Error(

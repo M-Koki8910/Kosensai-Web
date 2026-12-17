@@ -42,7 +42,7 @@ const navigation: NavigationGroup[] = [
     links: [
       { label: "抽選会参加受付", href: "/other/lottery-entry" },
       { label: "掲示板", href: "/other/bulletin" },
-      { label: "ポスター・パンフレット", href: "/flyers" },
+      { label: "ポスター・パンフレット", href: "/other/flyers" },
       { label: "このサイトについて", href: "/other/about-page" },
     ],
   },
