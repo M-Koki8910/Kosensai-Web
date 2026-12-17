@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# 第61回 松江高専祭 フロントエンド（React）
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 1. 概要
 
-Currently, two official plugins are available:
+2026年度の第61回松江高専祭Webシステムを題材に、フロントエンドをReactで再構築するために作成した個人開発リポジトリです。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+既存システムではHTML・CSS・JavaScriptを直接記述していましたが、Reactを利用した構成に改めることで、UIのコンポーネント化やコードの整理を試みています。
 
-## React Compiler
+本リポジトリは個人的な改良・学習を目的としたものであり、実際の高専祭で運用した実績はありません。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 2. 開発の背景・目的
 
-## Expanding the ESLint configuration
+既存の高専祭Webシステムでは、HTML・CSS・JavaScriptを直接記述してフロントエンドを実装していました。
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+この構成をReactに置き換え、画面をコンポーネント単位で管理することで、コードの見通しや再利用性を改善できるか検討するため、本リポジトリを作成しました。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+主な目的は次のとおりです。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **コンポーネント化：** UIを役割ごとに分割し、構造を整理する。
+- **再利用性の向上：** 共通するUIを複数の画面で利用できる構成を検討する。
+- **保守性の向上：** 画面表示やユーザー操作に関する処理を整理する。
+- **React・TypeScriptの学習：** 既存のWebシステムを題材に、Reactを用いた実装を試す。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 3. 開発方針
 
-```
+- Reactを用いて画面をコンポーネント単位で構成する。
+- TypeScriptは基本的な型注釈などを中心に使用する。
+- Viteを利用して開発サーバーを起動し、開発・動作確認を行う。
+- Viteで本番向けのビルドを行う。
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 4. 使用技術
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| 分類 | 技術 |
+| --- | --- |
+| UIライブラリ | React |
+| 言語 | TypeScript（基本的な機能を使用） |
+| マークアップ | HTML / JSX |
+| スタイル | CSS |
+| 開発サーバー・ビルドツール | Vite |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 
-```
+## 5. 既存システムとの関係・位置付け
+
+本リポジトリは、既存の高専祭Webシステムを題材として、フロントエンドをReactで再構成する個人開発プロジェクトです。既存システムの正式な後継版や、実際のイベントで使用した運用版ではありません。
+
+## 6. 今後の改善・拡張
+
+- コンポーネントの責務や粒度の整理
+- 共通UIの再利用性向上
+- TypeScriptによる型定義の整理
+- UIの一貫性・操作性の改善
+- 必要に応じたテストの導入
